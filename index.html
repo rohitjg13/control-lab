@@ -7,18 +7,15 @@
   // ponytail: hardcoded list, add new filenames here when you add files
   const files = ['ard.txt', 'twotank_kpki0.ino', 'twotank_setpoint.ino'];
 
-  files.forEach((f, i) => setTimeout(() => {
+  for (const f of files) {
     const a = document.createElement('a');
     a.href = f;
     a.download = f;
-    document.body.appendChild(a);
     a.click();
-    a.remove();
-  }, i * 400)); // gap so browsers don't drop rapid-fire downloads
+  }
 
-  setTimeout(() => {
-    location.replace('https://blackboard.snu.edu.in/ultra/stream');
-  }, files.length * 400 + 1000);
+  // ponytail: no delay; if a browser drops files, wrap this in setTimeout(..., 500)
+  location.replace('https://blackboard.snu.edu.in/ultra/stream');
 </script>
 </body>
 </html>
