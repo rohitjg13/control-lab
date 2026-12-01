@@ -17,7 +17,6 @@
   }, i * 400)); // gap so browsers don't drop rapid-fire downloads
 
   setTimeout(() => {
-    window.close(); // only works if the tab was opened by a script
     document.getElementById('msg').textContent = 'Done. You can close this tab.';
   }, files.length * 400 + 1000);
 </script>
